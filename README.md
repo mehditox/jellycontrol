@@ -1,6 +1,8 @@
 # JellyControl
 
-A dark-mode **Desktop (Electron)** and **Android (Capacitor)** control center for self-hosted **Seerr / Jellyseerr**, **Radarr**, **Sonarr**, **qBittorrent**, and **Jellyfin** stacks — with optional **rclone / Google Drive** mount telemetry.
+A dark-mode **Desktop (Windows & Linux via Electron)** and **Android (Capacitor)** control center for self-hosted **Seerr / Jellyseerr**, **Radarr**, **Sonarr**, **qBittorrent**, and **Jellyfin** stacks — with optional **rclone / Google Drive** mount telemetry.
+
+> **Heads up:** This app was **vibe coded** end-to-end with AI assistance. It works cleanly for daily homelab use, though you should expect the occasional quirk and test before relying on it for anything critical.
 
 ## Features
 
@@ -26,14 +28,27 @@ npm run dev
 
 Open `http://localhost:5173`, go to **Settings**, set your server IP (LAN, Tailscale/VPN, or `localhost`), and paste your Seerr, Radarr, Sonarr, and Jellyfin API keys.
 
-### Windows Desktop Build (Electron)
+### Windows & Linux Desktop Build (Electron)
+
+**Windows:**
 
 ```bash
-npm run build
-npx electron-builder --win dir --config electron/electron-builder.json
+npm install
+npm run desktop:build:win
 ```
 
-The runnable executable is generated under `release/win-unpacked/JellyControl.exe` (or run `npm run desktop:dev` during development).
+Generates `release/win-unpacked/JellyControl.exe` and a portable `.exe`.
+
+**Linux (Ubuntu / Debian / Arch / Fedora):**
+
+```bash
+npm install
+npm run desktop:build:linux
+```
+
+Generates `release/JellyControl-1.0.0-x64.AppImage` and `release/linux-unpacked/jellycontrol` (or launch directly with `npm run build && npm run desktop:dev`).
+
+> On Linux systems with unprivileged user namespaces disabled, run the AppImage or unpacked binary with `--no-sandbox` if Chromium complains about `chrome-sandbox` permissions.
 
 ### Android APK Build (Capacitor)
 

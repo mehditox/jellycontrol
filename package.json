@@ -2,7 +2,8 @@
   "name": "jellycontrol",
   "private": true,
   "version": "1.0.0",
-  "description": "Unified Homelab Media Control app for Movies/Shows requesting and monitoring",
+  "author": "mehditox",
+  "description": "Cross-platform (Windows, Linux, Android) control center for Seerr, Radarr, Sonarr, qBittorrent, and Jellyfin",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -12,7 +13,9 @@
     "preview": "vite preview --host",
     "cap:sync": "npm run build && cap sync android",
     "desktop:dev": "electron .",
-    "desktop:build": "npm run build && electron-builder --win"
+    "desktop:build": "npm run build && electron-builder --config electron/electron-builder.json",
+    "desktop:build:win": "npm run build && electron-builder --win --config electron/electron-builder.json",
+    "desktop:build:linux": "npm run build && electron-builder --linux --config electron/electron-builder.json"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
