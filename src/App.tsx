@@ -20,28 +20,6 @@ const JellyControlApp: React.FC = () => {
 
   const clients = useMemo(() => createJellyControlClients(config), [config]);
 
-  const handleSaveConfig = useCallback((next: ServerConnectionConfig) => {
-    const saved = saveConfig(next);
-    setConfig(saved);
-  }, []);
-
-  const handleToggleAutoSearch = useCallback(
-    (next: boolean) => {
-      handleSaveConfig({ ...config, autoSearchOnRequest: next });
-    },
-    [config, handleSaveConfig],
-  );
-
-  const handleUpdateHealth = useCallback((health: ServiceHealth) => {
-    setHealthList((prev) => {
-      const idx = prev.findIndex((h) => h.service === health.service);
-      if (idx === -1) return [...prev, health];
-      const next = [...prev];
-      next[idx] = health;
-      return next;
-    });
-  }, []);
-
   const handleTestAll = useCallback(
     async (overrideConfig?: ServerConnectionConfig) => {
       setTestingAll(true);
@@ -54,6 +32,33 @@ const JellyControlApp: React.FC = () => {
     },
     [config],
   );
+
+  const handleSaveConfig = useCallback(
+    (next: ServerConnectionConfig) => {
+      const saved = saveConfig(next);
+      setConfig(saved);
+      void handleTestAll(saved);
+    },
+    [handleTestAll],
+  );
+
+  const handleToggleAutoSearch = useCallback(
+    (next: boolean) => {
+      const saved = saveConfig({ ...config, autoSearchOnRequest: next });
+      setConfig(saved);
+    },
+    [config],
+  );
+
+  const handleUpdateHealth = useCallback((health: ServiceHealth) => {
+    setHealthList((prev) => {
+      const idx = prev.findIndex((h) => h.service === health.service);
+      if (idx === -1) return [...prev, health];
+      const next = [...prev];
+      next[idx] = health;
+      return next;
+    });
+  }, []);
 
   const handleTestSingle = useCallback(
     async (service: ServiceName) => {

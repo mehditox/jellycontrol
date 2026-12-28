@@ -65,7 +65,8 @@ function sanitizeHost(value: unknown, fallback: string): string {
   const cleaned = value
     .trim()
     .replace(/^https?:\/\//i, '')
-    .replace(/\/+$/, '');
+    .replace(/\/.*$/, '')
+    .replace(/:\d+$/, '');
   return cleaned.length > 0 ? cleaned : fallback;
 }
 
