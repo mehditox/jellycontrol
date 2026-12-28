@@ -159,14 +159,18 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               {
                 id: 'tailscale',
                 title: 'Tailscale',
-                sub: `${HOST_PRESETS.tailscale.mediaHost} • Remote`,
+                sub: draft.presets?.tailscale?.mediaHost
+                  ? `${draft.presets.tailscale.mediaHost} • Remote`
+                  : 'Remote VPN host',
                 icon: ShieldCheck,
                 accent: 'violet',
               },
               {
                 id: 'lan',
                 title: 'Home LAN',
-                sub: `${HOST_PRESETS.lan.mediaHost} • Local`,
+                sub: draft.presets?.lan?.mediaHost
+                  ? `${draft.presets.lan.mediaHost} • Local`
+                  : 'Local Wi-Fi / LAN host',
                 icon: Home,
                 accent: 'emerald',
               },
@@ -244,13 +248,20 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <input
               type="text"
               value={draft.hosts.mediaHost}
-              onChange={(e) =>
+              onChange={(e) => {
+                const mediaHost = e.target.value;
                 setDraft((prev) => ({
                   ...prev,
-                  mode: 'custom',
-                  hosts: { ...prev.hosts, mediaHost: e.target.value },
-                }))
-              }
+                  hosts: { ...prev.hosts, mediaHost },
+                  presets:
+                    prev.mode !== 'custom' && prev.presets
+                      ? {
+                          ...prev.presets,
+                          [prev.mode]: { ...prev.presets[prev.mode], mediaHost },
+                        }
+                      : prev.presets,
+                }));
+              }}
               placeholder="192.168.1.100 or your Tailscale IP"
               className="jc-input font-mono"
             />
@@ -262,13 +273,20 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <input
               type="text"
               value={draft.hosts.pveHost}
-              onChange={(e) =>
+              onChange={(e) => {
+                const pveHost = e.target.value;
                 setDraft((prev) => ({
                   ...prev,
-                  mode: 'custom',
-                  hosts: { ...prev.hosts, pveHost: e.target.value },
-                }))
-              }
+                  hosts: { ...prev.hosts, pveHost },
+                  presets:
+                    prev.mode !== 'custom' && prev.presets
+                      ? {
+                          ...prev.presets,
+                          [prev.mode]: { ...prev.presets[prev.mode], pveHost },
+                        }
+                      : prev.presets,
+                }));
+              }}
               placeholder="192.168.1.100 (optional)"
               className="jc-input font-mono"
             />

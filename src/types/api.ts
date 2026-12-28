@@ -39,6 +39,8 @@ export interface ServerConnectionConfig {
   mode: ConnectionMode;
   protocol: 'http' | 'https';
   hosts: ServerHosts;
+  /** Per-mode saved hosts so switching Tailscale <-> LAN preserves each environment's IPs */
+  presets?: Record<Exclude<ConnectionMode, 'custom'>, ServerHosts>;
   ports: ServerPorts;
   apiKeys: ServerApiKeys;
   /** Automatically trigger Radarr/Sonarr search right after requesting via Seerr */
